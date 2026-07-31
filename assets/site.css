@@ -450,6 +450,20 @@ details.gate .gate__body > * + * { margin-top: 1rem; }
 .anim-ready .ledger__col { animation: ledgerDrift var(--dur, 220s) linear infinite; }
 .ledger:hover .ledger__col { animation-play-state: paused; }
 
+/* the capabilities index: quick entries, set as a ruled list */
+.caps { list-style: none; margin: clamp(1.8rem, 4vw, 2.6rem) 0 0; padding: 0; }
+.caps li {
+  display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.35rem 1.4rem;
+  padding: 1.05rem 0; border-top: 1px solid var(--rule); align-items: baseline;
+}
+.caps li:last-child { border-bottom: 1px solid var(--rule); }
+.caps__k {
+  font-family: var(--font-mono); font-weight: 600; font-size: 0.8rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+}
+.caps__d { font-size: var(--step-0); line-height: 1.55; color: var(--body-c); max-width: 62ch; }
+@media (max-width: 560px) { .caps li { grid-template-columns: 1fr; } }
+
 /* people */
 .person { display: grid; grid-template-columns: 92px 1fr; gap: 1.2rem; align-items: start; }
 .person img { width: 92px; height: 92px; object-fit: cover; border-radius: 3px; filter: grayscale(1); transition: filter 400ms var(--ease); }
